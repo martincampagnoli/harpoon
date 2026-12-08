@@ -5,6 +5,7 @@ import { validateEnv } from '../config/env';
 import { HealthController } from '../health/health.controller';
 import { LlmModule } from '../llm/llm.module';
 import { PrismaModule } from '../prisma/prisma.module';
+import { ProfileModule } from '../profile/profile.module';
 import { MeController } from '../users/me.controller';
 import { UsersModule } from '../users/users.module';
 
@@ -19,6 +20,7 @@ import { UsersModule } from '../users/users.module';
     UsersModule,
     AuthModule,
     LlmModule,
+    ProfileModule,
   ],
   controllers: [HealthController, MeController],
 })
