@@ -13,7 +13,7 @@ Harpoon is built phase by phase, in small commits, with tests for every step.
 - [x] `@harpoon/contracts`: zod schemas shared by web, API and the LLM layer
 - [x] API core: env validation, Prisma on PostgreSQL, Firebase Auth guard (owner vs demo users), health check
 - [x] CI: format, lint, unit tests, build, typecheck, Postgres integration tests
-- [ ] LLM module: provider-agnostic interface, Claude provider, fake provider, usage logging
+- [x] LLM module: provider-agnostic interface, Claude provider, fake provider, usage logging
 - [ ] Profile: master CV and preferences (API + Material-themed page with a signal store)
 - [ ] Job ingestion: paste a URL or text, `SourceAdapter` interface, LLM parsing, jobs list and detail
 - [ ] Fit scoring: deterministic constraint checks + LLM assessment, streamed over AG-UI
