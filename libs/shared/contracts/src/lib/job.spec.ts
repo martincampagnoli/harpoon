@@ -4,6 +4,7 @@ import {
   IngestJobRequestSchema,
   JobDraftSchema,
   ListJobsQuerySchema,
+  UpdateJobRequestSchema,
 } from './job';
 import { PreferencesSchema } from './preferences';
 
@@ -81,6 +82,24 @@ describe('JobDraftSchema', () => {
   it('converts to a JSON schema with every field required (LLM structured output)', () => {
     const json = z.toJSONSchema(JobDraftSchema) as { required: string[] };
     expect(json.required).toEqual(Object.keys(draft));
+  });
+});
+
+describe('UpdateJobRequestSchema', () => {
+  it('accepts a single corrected field', () => {
+    expect(
+      UpdateJobRequestSchema.safeParse({ countryCode: 'PL' }).success,
+    ).toBe(true);
+  });
+
+  it('still enforces field rules', () => {
+    expect(
+      UpdateJobRequestSchema.safeParse({ countryCode: 'Poland' }).success,
+    ).toBe(false);
+  });
+
+  it('rejects an empty patch', () => {
+    expect(UpdateJobRequestSchema.safeParse({}).success).toBe(false);
   });
 });
 

@@ -111,3 +111,23 @@ export const ListJobsQuerySchema = z.object({
   sort: JobSortSchema.default('score'),
 });
 export type ListJobsQuery = z.infer<typeof ListJobsQuerySchema>;
+
+/** PATCH /jobs/:id: correct whatever the parser got wrong. */
+export const UpdateJobRequestSchema = JobDraftSchema.partial().refine(
+  (patch) => Object.keys(patch).length > 0,
+  { message: 'Nothing to update' },
+);
+export type UpdateJobRequest = z.infer<typeof UpdateJobRequestSchema>;
+
+export const JobDetailSchema = JobSchema.extend({
+  /** The posting as ingested; what the parser and scorer read. */
+  rawText: z.string(),
+});
+export type JobDetail = z.infer<typeof JobDetailSchema>;
+
+export const IngestJobResponseSchema = z.object({
+  job: JobDetailSchema,
+  /** true when this posting was already saved; nothing new was created. */
+  duplicate: z.boolean(),
+});
+export type IngestJobResponse = z.infer<typeof IngestJobResponseSchema>;
