@@ -5,6 +5,32 @@
   "projectType": "application",
   "tags": ["scope:api", "type:app"],
   "targets": {
+    "prisma-generate": {
+      "command": "prisma generate --config apps/api/prisma.config.ts",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "env": {
+          "DATABASE_URL": "postgresql://build:build@localhost:5432/build"
+        }
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/prisma/schema.prisma",
+        {
+          "externalDependencies": ["prisma"]
+        }
+      ],
+      "outputs": ["{projectRoot}/src/generated/prisma"]
+    },
+    "build": {
+      "dependsOn": ["prisma-generate", "^build"]
+    },
+    "test": {
+      "dependsOn": ["prisma-generate"]
+    },
+    "lint": {
+      "dependsOn": ["prisma-generate"]
+    },
     "prune-lockfile": {
       "dependsOn": ["build"],
       "cache": true,

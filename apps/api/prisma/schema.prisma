@@ -1,0 +1,171 @@
+// Harpoon data model. JSON columns hold shapes validated by zod in
+// libs/shared/contracts (MasterCv, Preferences, score details).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum JobSource {
+  MANUAL_TEXT
+  MANUAL_URL
+  FEED
+}
+
+enum WorkMode {
+  REMOTE
+  HYBRID
+  ONSITE
+}
+
+enum SalaryPeriod {
+  HOUR
+  MONTH
+  YEAR
+}
+
+enum JobStatus {
+  NEW
+  APPLIED
+  CALL
+  INTERVIEW
+  OFFER
+  REJECTED
+}
+
+enum FitVerdict {
+  LOCKED
+  CONTACT
+  NOISE
+}
+
+enum LlmPurpose {
+  PARSE_JOB
+  SCORE_FIT
+  TAILOR_CV
+}
+
+enum LlmRunStatus {
+  OK
+  REFUSED
+  ERROR
+}
+
+model User {
+  id        String   @id // Firebase Auth uid
+  email     String?
+  name      String?
+  isDemo    Boolean  @default(false)
+  isOwner   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  profile Profile?
+  jobs    Job[]
+  llmRuns LlmRun[]
+
+  @@map("users")
+}
+
+model Profile {
+  userId      String   @id
+  masterCv    Json
+  preferences Json
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+model Job {
+  id              String        @id @default(uuid()) @db.Uuid
+  userId          String
+  source          JobSource
+  sourceName      String
+  sourceUrl       String?
+  externalId      String?
+  rawText         String
+  title           String
+  company         String
+  location        String
+  countryCode     String?       @db.Char(2)
+  workMode        WorkMode?
+  stack           String[]
+  salaryMin       Int?
+  salaryMax       Int?
+  currency        String?       @db.Char(3)
+  salaryPeriod    SalaryPeriod?
+  languageReqs    Json          @default("[]")
+  seniority       String?
+  postedAt        DateTime?
+  status          JobStatus     @default(NEW)
+  statusChangedAt DateTime      @default(now())
+  dedupeHash      String
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scores       FitScore[]
+  statusEvents JobStatusEvent[]
+
+  @@unique([userId, dedupeHash])
+  @@index([userId, status])
+  @@map("jobs")
+}
+
+model FitScore {
+  id            String     @id @default(uuid()) @db.Uuid
+  jobId         String     @db.Uuid
+  score         Int        @db.SmallInt
+  verdict       FitVerdict
+  matches       Json
+  gaps          Json
+  redFlags      Json
+  explanation   String
+  profileHash   String
+  model         String
+  promptVersion String
+  createdAt     DateTime   @default(now())
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, createdAt(sort: Desc)])
+  @@map("fit_scores")
+}
+
+model JobStatusEvent {
+  id    String     @id @default(uuid()) @db.Uuid
+  jobId String     @db.Uuid
+  from  JobStatus?
+  to    JobStatus
+  at    DateTime   @default(now())
+  note  String?
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, at])
+  @@map("job_status_events")
+}
+
+model LlmRun {
+  id           String       @id @default(uuid()) @db.Uuid
+  userId       String
+  purpose      LlmPurpose
+  provider     String
+  model        String
+  inputTokens  Int          @default(0)
+  outputTokens Int          @default(0)
+  latencyMs    Int
+  status       LlmRunStatus
+  error        String?
+  createdAt    DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("llm_runs")
+}
