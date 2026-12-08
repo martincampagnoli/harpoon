@@ -1,0 +1,43 @@
+<header class="intro">
+  <h1>Your profile</h1>
+  <p class="hp-muted">
+    Your master CV and what you're looking for. Every score and tailored CV is
+    built only from what's here.
+  </p>
+</header>
+
+@if (store.status() === 'loading') {
+<mat-progress-bar mode="indeterminate" aria-label="Loading profile" />
+} @else { @if (store.isNew()) {
+<p class="notice" role="status">
+  No profile yet. Fill in the basics and save; you can add the rest later.
+</p>
+}
+<form [formRoot]="form" class="sections" novalidate>
+  <hp-basics-section [field]="form.masterCv" />
+  <hp-experience-section [field]="form.masterCv.experience" />
+  <hp-skills-section [field]="form.masterCv.skills" />
+  <hp-languages-education-section [field]="form.masterCv" />
+  <hp-preferences-section [field]="form.preferences" />
+
+  <div class="save-bar">
+    @if (store.error()) {
+    <p class="error" role="alert">{{ store.error() }}</p>
+    } @else if (form().invalid() && form().touched()) {
+    <p class="error" role="alert">Some fields need attention.</p>
+    }
+    <span class="spacer"></span>
+    <button
+      mat-button
+      type="button"
+      [disabled]="!form().dirty() || store.saving()"
+      (click)="discard()"
+    >
+      Discard changes
+    </button>
+    <button mat-flat-button type="submit" [disabled]="store.saving()">
+      {{ store.saving() ? 'Saving…' : 'Save profile' }}
+    </button>
+  </div>
+</form>
+}
