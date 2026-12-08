@@ -153,17 +153,22 @@ model JobStatusEvent {
 }
 
 model LlmRun {
-  id           String       @id @default(uuid()) @db.Uuid
-  userId       String
-  purpose      LlmPurpose
-  provider     String
-  model        String
-  inputTokens  Int          @default(0)
-  outputTokens Int          @default(0)
-  latencyMs    Int
-  status       LlmRunStatus
-  error        String?
-  createdAt    DateTime     @default(now())
+  id               String       @id @default(uuid()) @db.Uuid
+  userId           String
+  purpose          LlmPurpose
+  provider         String
+  model            String
+  /// Uncached input tokens (full price)
+  inputTokens      Int          @default(0)
+  /// Input tokens served from the prompt cache (~0.1x price)
+  cacheReadTokens  Int          @default(0)
+  /// Input tokens written to the prompt cache (~1.25x price)
+  cacheWriteTokens Int          @default(0)
+  outputTokens     Int          @default(0)
+  latencyMs        Int
+  status           LlmRunStatus
+  error            String?
+  createdAt        DateTime     @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
