@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import type { Env } from '../config/env';
 import { AnthropicProvider } from './anthropic.provider';
 import { FakeProvider } from './fake.provider';
+import { fakeParseJob } from './fakes/parse-job.fake';
 import { LlmRunsRepository } from './llm-runs.repository';
 import {
   FAKE_LLM_PROVIDER,
@@ -31,7 +32,10 @@ import {
         );
       },
     },
-    { provide: FAKE_LLM_PROVIDER, useFactory: () => new FakeProvider() },
+    {
+      provide: FAKE_LLM_PROVIDER,
+      useFactory: () => new FakeProvider({ PARSE_JOB: fakeParseJob }),
+    },
     { provide: LLM_CLOCK, useValue: () => performance.now() },
   ],
   exports: [LlmService],
