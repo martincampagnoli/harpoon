@@ -9,6 +9,7 @@ import {
   withState,
 } from '@ngrx/signals';
 import { firstValueFrom } from 'rxjs';
+import { whilePending } from '../../core/pending';
 import { ProfileApi } from './profile.api';
 
 export type ProfileStatus = 'idle' | 'loading' | 'ready' | 'saving' | 'error';
@@ -73,19 +74,6 @@ export const ProfileStore = signalStore(
     }),
   ),
 );
-
-/** Runs fn while holding a pending task, and returns its result. */
-async function whilePending<T>(
-  tasks: PendingTasks,
-  fn: () => Promise<T>,
-): Promise<T> {
-  const done = tasks.add();
-  try {
-    return await fn();
-  } finally {
-    done();
-  }
-}
 
 function saveErrorMessage(error: unknown): string {
   if (error instanceof HttpErrorResponse && error.status === 400) {

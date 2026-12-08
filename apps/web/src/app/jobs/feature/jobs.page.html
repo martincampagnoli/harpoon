@@ -1,0 +1,72 @@
+<header class="intro">
+  <h1>Jobs</h1>
+  <p class="hp-muted">
+    Paste roles you find. Harpoon reads each posting once and keeps the facts
+    that matter for fit: stack, location, salary, languages.
+  </p>
+</header>
+
+<hp-ingest-panel
+  [busy]="store.ingesting()"
+  [error]="store.ingestError()"
+  (ingest)="ingest($event)"
+/>
+
+<section class="list" aria-labelledby="list-title">
+  <div class="toolbar">
+    <h2 id="list-title">
+      Saved <span class="hp-mono count">{{ store.count() }}</span>
+    </h2>
+    <div class="filters">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Status</mat-label>
+        <mat-select
+          [value]="store.query().status ?? null"
+          (valueChange)="filter({ status: $event ?? undefined })"
+        >
+          <mat-option [value]="null">Any</mat-option>
+          @for (s of statuses; track s.value) {
+          <mat-option [value]="s.value">{{ s.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Country</mat-label>
+        <mat-select
+          [value]="store.query().country ?? null"
+          (valueChange)="filter({ country: $event ?? undefined })"
+        >
+          <mat-option [value]="null">Any</mat-option>
+          @for (c of countries; track c.value) {
+          <mat-option [value]="c.value">{{ c.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-button-toggle-group
+        [value]="store.query().sort"
+        (change)="filter({ sort: $event.value })"
+        aria-label="Sort by"
+        hideSingleSelectionIndicator
+      >
+        <mat-button-toggle value="createdAt">Newest</mat-button-toggle>
+        <mat-button-toggle value="score">Best fit</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+  </div>
+
+  @if (store.loading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Loading jobs" />
+  } @if (store.error()) {
+  <p class="error" role="alert">{{ store.error() }}</p>
+  } @else if (!store.loading() && store.count() === 0) {
+  <p class="empty hp-muted">
+    @if (store.filtered()) { No saved jobs match these filters. } @else {
+    Nothing saved yet. Paste a link to a role above to start. }
+  </p>
+  }
+  <ul class="cards">
+    @for (job of store.jobs(); track job.id) {
+    <li><hp-job-card [job]="job" /></li>
+    }
+  </ul>
+</section>

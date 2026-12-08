@@ -1,0 +1,105 @@
+<a mat-button routerLink="/jobs" class="back">
+  <mat-icon fontSet="material-symbols-rounded">arrow_back</mat-icon> All jobs
+</a>
+
+@if (resource.isLoading() && !job()) {
+<mat-progress-bar mode="indeterminate" aria-label="Loading job" />
+} @else if (notFound()) {
+<p class="hp-muted">This job does not exist, or it was deleted.</p>
+} @else if (resource.error()) {
+<p class="error" role="alert">Could not load this job.</p>
+} @else if (job(); as j) {
+<header class="head">
+  <div>
+    <h1>{{ j.title }}</h1>
+    <p class="sub">
+      <span class="company">{{ j.company }}</span> · {{ location() }}
+    </p>
+  </div>
+  <hp-score-chip
+    [score]="j.latestScore?.score ?? null"
+    [verdict]="j.latestScore?.verdict ?? null"
+  />
+</header>
+
+@if (editing()) {
+<hp-job-edit-form
+  [job]="j"
+  [busy]="saving()"
+  [saveError]="saveError()"
+  (saved)="save($event)"
+  (cancelled)="editing.set(false); saveError.set(null)"
+/>
+} @else {
+<section class="hp-section facts" aria-label="Job details">
+  <dl>
+    <div>
+      <dt>Work mode</dt>
+      <dd>{{ mode() ?? 'Not stated' }}</dd>
+    </div>
+    <div>
+      <dt>Seniority</dt>
+      <dd>{{ j.seniority ? (j.seniority | titlecase) : 'Not stated' }}</dd>
+    </div>
+    <div>
+      <dt>Salary</dt>
+      <dd class="hp-mono">{{ salary() ?? 'Not stated' }}</dd>
+    </div>
+    <div>
+      <dt>Languages</dt>
+      <dd>
+        @for (l of languages(); track l.label) {
+        <span class="lang"
+          >{{ l.label }}{{ l.required ? '' : ' (nice to have)' }}</span
+        >
+        } @empty { Not stated }
+      </dd>
+    </div>
+    <div>
+      <dt>Source</dt>
+      <dd>
+        @if (j.sourceUrl) {
+        <a [href]="j.sourceUrl" target="_blank" rel="noopener noreferrer"
+          >{{ j.sourceName }}</a
+        >
+        } @else { {{ j.sourceName }} }
+      </dd>
+    </div>
+    <div>
+      <dt>Saved</dt>
+      <dd class="hp-mono">{{ j.createdAt.slice(0, 10) }}</dd>
+    </div>
+  </dl>
+  @if (j.stack.length) {
+  <ul class="stack" aria-label="Stack">
+    @for (tech of j.stack; track tech) {
+    <li class="hp-mono">{{ tech }}</li>
+    }
+  </ul>
+  }
+  <div class="actions">
+    <button mat-stroked-button type="button" (click)="editing.set(true)">
+      <mat-icon fontSet="material-symbols-rounded">edit</mat-icon> Fix details
+    </button>
+    @if (confirmDelete()) {
+    <span class="confirm">Delete this job?</span>
+    <button mat-button type="button" (click)="confirmDelete.set(false)">
+      Keep
+    </button>
+    <button mat-flat-button type="button" class="danger" (click)="delete()">
+      Delete
+    </button>
+    } @else {
+    <button mat-button type="button" (click)="confirmDelete.set(true)">
+      Delete
+    </button>
+    }
+  </div>
+</section>
+}
+
+<details class="raw">
+  <summary>Posting text as saved</summary>
+  <pre>{{ j.rawText }}</pre>
+</details>
+}

@@ -20,8 +20,19 @@ export const appRoutes: Route[] = [
         loadComponent: () =>
           import('./profile/feature/profile.page').then((m) => m.ProfilePage),
       },
-      // Jobs (1.8) becomes the home page; until then, start on the profile.
-      { path: '', pathMatch: 'full', redirectTo: 'profile' },
+      {
+        path: 'jobs',
+        title: 'Jobs · Harpoon',
+        loadComponent: () =>
+          import('./jobs/feature/jobs.page').then((m) => m.JobsPage),
+      },
+      {
+        path: 'jobs/:id',
+        title: 'Job · Harpoon',
+        loadComponent: () =>
+          import('./jobs/feature/job-detail.page').then((m) => m.JobDetailPage),
+      },
+      { path: '', pathMatch: 'full', redirectTo: 'jobs' },
     ],
   },
   { path: '**', redirectTo: '' },

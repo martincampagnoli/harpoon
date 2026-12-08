@@ -33,6 +33,13 @@ import { Logo } from '../ui/logo';
       <nav aria-label="Main">
         <a
           mat-button
+          routerLink="/jobs"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >Jobs</a
+        >
+        <a
+          mat-button
           routerLink="/profile"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
