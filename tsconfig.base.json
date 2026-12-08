@@ -17,7 +17,9 @@
     "noImplicitOverride": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "paths": {}
+    "paths": {
+      "@harpoon/contracts": ["./libs/shared/contracts/src/index.ts"]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }
