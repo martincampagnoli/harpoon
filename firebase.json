@@ -4,6 +4,13 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
       {
+        "source": "/api/**",
+        "function": {
+          "functionId": "api",
+          "region": "europe-west1"
+        }
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
@@ -24,5 +31,12 @@
       "enabled": true,
       "port": 4000
     }
-  }
+  },
+  "functions": [
+    {
+      "source": "dist/apps/api-functions",
+      "codebase": "api",
+      "runtime": "nodejs22"
+    }
+  ]
 }
