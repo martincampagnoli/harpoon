@@ -1,17 +1,12 @@
+import type { SessionUser } from '@harpoon/contracts';
 import {
   createParamDecorator,
   type ExecutionContext,
   SetMetadata,
 } from '@nestjs/common';
 
-export interface AuthUser {
-  uid: string;
-  email: string | null;
-  /** Allowlisted in OWNER_EMAILS: gets the real LLM provider. */
-  isOwner: boolean;
-  /** Everyone who is not an owner runs in demo mode. */
-  isDemo: boolean;
-}
+/** The signed-in user; the same shape the web app reads from GET /api/me. */
+export type AuthUser = SessionUser;
 
 export interface AuthenticatedRequest {
   user?: AuthUser;

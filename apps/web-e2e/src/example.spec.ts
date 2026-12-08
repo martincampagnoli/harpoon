@@ -1,8 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-test('has title', async ({ page }) => {
+// Placeholder until the full ingest → score → apply flow (Phase 4).
+test('signed-out visitors land on the sign-in page', async ({ page }) => {
   await page.goto('/');
 
-  // Expect h1 to contain a substring.
-  expect(await page.locator('h1').innerText()).toContain('Welcome');
+  await expect(page).toHaveURL(/\/sign-in$/);
+  await expect(page.locator('h1')).toContainText('Locate the roles worth it');
 });
