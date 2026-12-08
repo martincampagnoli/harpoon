@@ -52,6 +52,16 @@
       on-primary-container: var(--hp-ink-950),
     )
   );
+
+  // Amber is a fill colour: as text on paper it is ~2.6:1, below WCAG AA.
+  // Outlined and text buttons therefore get ink labels.
+  @include mat.button-overrides(
+    (
+      outlined-label-text-color: var(--hp-ink-950),
+      outlined-outline-color: var(--hp-ink-400),
+      text-label-text-color: var(--hp-ink-950),
+    )
+  );
 }
 
 html,
