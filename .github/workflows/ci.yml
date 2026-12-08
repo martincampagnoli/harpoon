@@ -36,3 +36,9 @@ jobs:
 
       - run: pnpm nx format:check
       - run: pnpm nx affected -t lint test build typecheck
+
+      # Integration tests: Prisma's local Postgres, same as local dev
+      - run: pnpm db:up
+      - run: pnpm nx affected -t test-int
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:51214/template1?sslmode=disable
