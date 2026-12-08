@@ -88,6 +88,33 @@
           "buildTarget": "api:build:production"
         }
       }
+    },
+    "test-int": {
+      "command": "vitest run --config apps/api/vitest.int.config.mts",
+      "options": {
+        "cwd": "{workspaceRoot}"
+      },
+      "dependsOn": ["prisma-generate"],
+      "cache": false
+    },
+    "build-functions": {
+      "command": "webpack-cli build --config webpack.functions.config.js",
+      "options": {
+        "cwd": "apps/api",
+        "env": {
+          "NODE_ENV": "production"
+        }
+      },
+      "dependsOn": ["prisma-generate", "^build"],
+      "cache": true,
+      "inputs": ["production", "^production"],
+      "outputs": ["{workspaceRoot}/dist/apps/api-functions"]
+    },
+    "typecheck": {
+      "command": "tsc -p {projectRoot}/tsconfig.app.json --noEmit && tsc -p {projectRoot}/tsconfig.spec.json --noEmit",
+      "dependsOn": ["prisma-generate"],
+      "cache": true,
+      "inputs": ["default", "^default"]
     }
   }
 }

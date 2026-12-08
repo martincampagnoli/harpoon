@@ -1,22 +1,17 @@
-/**
- * This is not a production server yet!
- * This is only a minimal backend to get started.
- */
-
+/** Local development server. Production runs function.ts instead. */
 import { Logger } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app/app.module';
+import { ConfigService } from '@nestjs/config';
+import { createApp, GLOBAL_PREFIX } from './bootstrap';
+import type { Env } from './config/env';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  const globalPrefix = 'api';
-  app.setGlobalPrefix(globalPrefix);
-  const port = process.env.PORT || 3000;
+  const app = await createApp();
+  const port = app.get(ConfigService<Env, true>).get('PORT', { infer: true });
   await app.listen(port);
-  // Set when Nx waits for this server to be ready
-  if (process.env.NX_READY_SIGNAL_SOCKET) {
+
+  // Lets `nx serve` know the server is ready
+  if (process.env['NX_READY_SIGNAL_SOCKET']) {
     try {
-      // Function keeps TypeScript and bundlers from rewriting or bundling the import
       const load = new Function('s', 'return import(s)') as (
         s: string,
       ) => Promise<{ emitReadySignal(server: unknown): boolean }>;
@@ -25,9 +20,7 @@ async function bootstrap() {
       // @nx/js isn't installed
     }
   }
-  Logger.log(
-    `🚀 Application is running on: http://localhost:${port}/${globalPrefix}`,
-  );
+  Logger.log(`API running on http://localhost:${port}/${GLOBAL_PREFIX}`);
 }
 
-bootstrap();
+void bootstrap();

@@ -2,8 +2,9 @@
 // libs/shared/contracts (MasterCv, Preferences, score details).
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
