@@ -1,1 +1,139 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use './styles/theme-colors' as colors;
+
+// Paper & Amber (docs/brand/README.md). Light-first; dark is secondary.
+:root {
+  --hp-paper: #faf8f4;
+  --hp-paper-200: #efebe3;
+  --hp-ink-950: #0b1220;
+  --hp-ink-700: #2a3447;
+  --hp-ink-500: #5b6577;
+  --hp-ink-400: #8a94a6;
+  --hp-amber-500: #f5a524;
+  --hp-amber-600: #d98b0b;
+  --hp-amber-100: #fdf1d8;
+  --hp-teal: #0f9f8f;
+  --hp-sky: #3b82f6;
+  --hp-rose: #e11d48;
+  --hp-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --hp-radius: 16px;
+
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: colors.$primary-palette,
+        tertiary: colors.$tertiary-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: 'Inter, system-ui, sans-serif',
+        brand-family: 'Inter, system-ui, sans-serif',
+      ),
+      density: 0,
+    )
+  );
+
+  // Pin surfaces and text to the brand instead of the generated tones.
+  @include mat.theme-overrides(
+    (
+      background: var(--hp-paper),
+      surface: var(--hp-paper),
+      surface-container-lowest: #ffffff,
+      surface-container-low: #ffffff,
+      surface-container: var(--hp-paper-200),
+      on-surface: var(--hp-ink-950),
+      on-surface-variant: var(--hp-ink-700),
+      outline-variant: var(--hp-paper-200),
+      primary: var(--hp-amber-600),
+      on-primary: var(--hp-ink-950),
+      primary-container: var(--hp-amber-100),
+      on-primary-container: var(--hp-ink-950),
+    )
+  );
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-large);
+}
+
+.material-symbols-rounded {
+  font-variation-settings: 'wght' 300;
+}
+
+.hp-mono {
+  font-family: var(--hp-font-mono);
+}
+
+.hp-muted {
+  color: var(--hp-ink-500);
+}
+
+.hp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Document-like form sections (profile and later editors).
+.hp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid var(--hp-paper-200);
+  border-radius: var(--hp-radius);
+
+  > header h2 {
+    font: var(--mat-sys-title-large);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  > header p {
+    margin: 4px 0 0;
+    color: var(--hp-ink-500);
+    font: var(--mat-sys-body-medium);
+  }
+}
+
+.hp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 16px;
+}
+
+.hp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 12px;
+
+  > mat-form-field {
+    flex: 1 1 160px;
+  }
+}
+
+.hp-item {
+  padding: 16px;
+  border: 1px solid var(--hp-paper-200);
+  border-radius: 12px;
+  background: var(--hp-paper);
+}
+
+.hp-full {
+  width: 100%;
+}
