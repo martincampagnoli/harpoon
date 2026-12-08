@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "module": "esnext", "types": ["node"] },
+  "include": ["tests/**/*.ts", "vitest.config.mts"]
+}

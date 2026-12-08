@@ -7,3 +7,6 @@ allowBuilds:
   msgpackr-extract: false
   unrs-resolver: false
   '@nestjs/core': false
+  '@firebase/util': true
+  protobufjs: true
+  re2: false

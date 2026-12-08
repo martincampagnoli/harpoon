@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Clients never read or write Firestore directly.
+// All data access goes through the NestJS API (Admin SDK bypasses these rules),
+// so business rules live in one tested place. See docs/adr/0002-api-only-data-access.md
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

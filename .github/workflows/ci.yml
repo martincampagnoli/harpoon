@@ -34,5 +34,12 @@ jobs:
       # Sets NX_BASE / NX_HEAD so `affected` only runs what changed
       - uses: nrwl/nx-set-shas@v4
 
+      # Firebase emulators need a JDK
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
       - run: pnpm nx format:check
       - run: pnpm nx affected -t lint test build typecheck
+      - run: pnpm nx affected -t test-rules

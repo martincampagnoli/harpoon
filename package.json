@@ -2,7 +2,10 @@
   "name": "@harpoon/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "emulators": "firebase emulators:start --project demo-harpoon --import=./emulator-data --export-on-exit",
+    "test:rules": "nx test-rules firebase"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "~22.2.0",
@@ -25,6 +28,7 @@
     "@angular/compiler-cli": "~22.2.0",
     "@angular/language-service": "~22.2.0",
     "@eslint/js": "^10.0.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@nestjs/schematics": "^12.0.0",
     "@nestjs/testing": "^12.0.0",
     "@nx/angular": "24.1.0",
@@ -50,6 +54,8 @@
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-playwright": "^1.6.2",
+    "firebase": "^13.4.0",
+    "firebase-tools": "^15.38.1",
     "jsdom": "^27.1.0",
     "nx": "24.1.0",
     "prettier": "^3.8.1",
