@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "db:up": "docker compose up -d --wait postgres",
-    "db:down": "docker compose down",
+    "db:up": "prisma dev --name harpoon --detach",
+    "db:down": "prisma dev stop harpoon",
     "db:migrate": "prisma migrate dev --config apps/api/prisma.config.ts",
     "db:deploy": "prisma migrate deploy --config apps/api/prisma.config.ts",
     "db:studio": "prisma studio --config apps/api/prisma.config.ts",
